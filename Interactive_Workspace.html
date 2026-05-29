@@ -1,0 +1,724 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Interactive Workspace Template — Hypothesis Sandbox</title>
+  <style>
+    :root {
+      --navy: #0B1F33;
+      --navy-2: #102B45;
+      --teal: #00A6A6;
+      --teal-dark: #007E7E;
+      --teal-soft: #E8FBFB;
+      --gold: #F5A623;
+      --gold-soft: #FFF6E5;
+      --ink: #111827;
+      --muted: #5B6775;
+      --line: #D8E1EA;
+      --surface: #F7FAFC;
+      --card: #FFFFFF;
+      --shadow: 0 16px 40px rgba(11, 31, 51, 0.12);
+      --radius-xl: 22px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(180deg, #FFFFFF 0%, #F4F8FB 100%);
+      line-height: 1.55;
+    }
+
+    .app {
+      max-width: 1160px;
+      margin: 28px auto;
+      padding: 0 22px 42px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--navy), var(--navy-2));
+      color: #FFFFFF;
+      border-radius: var(--radius-xl);
+      padding: 34px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      border: 2px solid rgba(0, 166, 166, 0.42);
+      right: -90px;
+      top: -100px;
+    }
+
+    .eyebrow {
+      color: var(--teal);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(30px, 4vw, 46px);
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+    }
+
+    .hero p {
+      max-width: 830px;
+      color: #DCEAF4;
+      margin: 14px 0 0;
+      font-size: 16px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 22px;
+      box-shadow: 0 8px 24px rgba(11, 31, 51, 0.06);
+    }
+
+    .toolbar-left {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid rgba(0, 166, 166, 0.35);
+      color: var(--navy);
+      background: var(--teal-soft);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: 0;
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform .15s ease, opacity .15s ease;
+      font-size: 14px;
+    }
+
+    button:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--teal); color: #FFFFFF; }
+    .btn-secondary { background: var(--navy); color: #FFFFFF; }
+    .btn-ghost { background: #EEF3F7; color: var(--navy); }
+
+    .workspace {
+      display: grid;
+      gap: 18px;
+    }
+
+    .phase {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: 0 10px 28px rgba(11, 31, 51, 0.07);
+    }
+
+    .phase-header {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 16px;
+      align-items: center;
+      padding: 20px 24px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .phase-number {
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
+      display: grid;
+      place-items: center;
+      background: var(--navy);
+      color: #FFFFFF;
+      font-weight: 900;
+      font-size: 16px;
+    }
+
+    .phase:nth-child(2) .phase-number { background: var(--teal); }
+    .phase:nth-child(3) .phase-number { background: var(--gold); color: var(--navy); }
+
+    .phase-title {
+      margin: 0;
+      color: var(--navy);
+      font-size: 22px;
+      letter-spacing: -0.02em;
+    }
+
+    .phase-subtitle {
+      margin: 3px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .phase-body { padding: 24px; }
+
+    .coach-note {
+      border-left: 5px solid var(--teal);
+      background: var(--teal-soft);
+      border-radius: 12px;
+      padding: 16px 18px;
+      color: var(--navy);
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    label.field-label {
+      display: block;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    textarea,
+    input[type="text"] {
+      width: 100%;
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      font-size: 14px;
+      color: var(--ink);
+      background: #FFFFFF;
+      outline: none;
+      transition: border-color .15s ease, box-shadow .15s ease;
+      resize: vertical;
+      min-height: 104px;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    input[type="text"] {
+      min-height: auto;
+      height: 48px;
+    }
+
+    textarea:focus,
+    input[type="text"]:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 4px rgba(0, 166, 166, 0.12);
+    }
+
+    .symptom-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .symptom-row {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .bullet-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--teal);
+      margin-left: 8px;
+    }
+
+    .path-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin: 18px 0 20px;
+    }
+
+    .path-card {
+      position: relative;
+      border: 1px solid var(--line);
+      border-top: 5px solid var(--teal);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      background: #FFFFFF;
+      cursor: pointer;
+      min-height: 132px;
+      transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease;
+    }
+
+    .path-card:nth-child(even) { border-top-color: var(--gold); }
+
+    .path-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(11, 31, 51, 0.08);
+    }
+
+    .path-card input {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 18px;
+      height: 18px;
+      accent-color: var(--teal);
+    }
+
+    .path-name {
+      font-weight: 900;
+      color: var(--navy);
+      margin-bottom: 7px;
+      padding-right: 24px;
+    }
+
+    .path-desc {
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .hypothesis-box {
+      border: 2px solid rgba(245, 166, 35, 0.85);
+      background: linear-gradient(180deg, #FFFFFF, var(--gold-soft));
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      margin-top: 6px;
+    }
+
+    .hypothesis-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .hypothesis-title h3 {
+      margin: 0;
+      color: var(--navy);
+      font-size: 25px;
+      letter-spacing: -0.03em;
+    }
+
+    .core-metric {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .formula-workbench {
+      background: #FFFFFF;
+      border: 1.5px solid rgba(0, 166, 166, 0.45);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .formula-row {
+      display: grid;
+      grid-template-columns: 170px 1fr;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .formula-label {
+      font-weight: 900;
+      color: var(--navy);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-size: 13px;
+    }
+
+    .formula-row input {
+      height: 52px;
+      border-color: rgba(0, 166, 166, 0.42);
+      background: #FFFFFF;
+    }
+
+    .preview {
+      border-radius: var(--radius-lg);
+      background: #FFFFFF;
+      border: 1px solid rgba(0, 166, 166, 0.35);
+      padding: 16px;
+      margin-top: 18px;
+      color: var(--ink);
+      font-size: 15px;
+    }
+
+    .preview strong { color: var(--navy); }
+
+    .quality-check {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(11, 31, 51, 0.12);
+    }
+
+    .quality-check h4 {
+      margin: 0 0 12px;
+      color: var(--navy);
+      font-size: 17px;
+    }
+
+    .checklist {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .check-item {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      background: #FFFFFF;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-weight: 800;
+      color: var(--navy);
+      font-size: 13px;
+    }
+
+    .check-item input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--teal);
+      flex: 0 0 auto;
+    }
+
+    .footer-note {
+      margin-top: 22px;
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+    }
+
+    @media (max-width: 960px) {
+      .path-grid,
+      .grid-2,
+      .checklist {
+        grid-template-columns: 1fr;
+      }
+      .formula-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      body { background: #FFFFFF; }
+      .app { max-width: none; margin: 0; padding: 0; }
+      .toolbar, button { display: none !important; }
+      .hero, .phase { box-shadow: none; break-inside: avoid; }
+      textarea, input[type="text"] { border-color: #AAB7C4; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <section class="hero">
+      <div class="eyebrow">Interactive Workspace Template</div>
+      <h1>Hypothesis Sandbox Workspace</h1>
+      <p>Diagnose one real workplace problem, choose the right problem-solving path, and turn your thinking into a testable hypothesis.</p>
+    </section>
+
+    <section class="toolbar" aria-label="Workspace controls">
+      <div class="toolbar-left">
+        <span class="pill">Apply Component</span>
+        <span>Use this as a working canvas before analysis begins.</span>
+      </div>
+      <div class="actions">
+        <button class="btn-primary" type="button" onclick="updateHypothesisPreview()">Update Hypothesis</button>
+        <button class="btn-secondary" type="button" onclick="downloadResponses()">Download Responses</button>
+        <button class="btn-ghost" type="button" onclick="window.print()">Print / Save PDF</button>
+        <button class="btn-ghost" type="button" onclick="resetWorkspace()">Reset</button>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <article class="phase">
+        <header class="phase-header">
+          <div class="phase-number">01</div>
+          <div>
+            <h2 class="phase-title">Phase 1: Problem Definition</h2>
+            <p class="phase-subtitle">Separate objective observations from assumptions.</p>
+          </div>
+        </header>
+        <div class="phase-body">
+          <div class="coach-note">Describe a current, high-friction problem in your department or business unit. Strip away biases and stick purely to objective observations.</div>
+
+          <label class="field-label" for="problemStatement">Objective problem statement</label>
+          <textarea id="problemStatement" placeholder="Document your raw observations here..."></textarea>
+
+          <div style="height: 18px"></div>
+          <label class="field-label">Key Symptoms Observed</label>
+          <div class="symptom-list">
+            <div class="symptom-row"><span class="bullet-dot"></span><input type="text" id="symptom1" placeholder="Symptom observed..." /></div>
+            <div class="symptom-row"><span class="bullet-dot"></span><input type="text" id="symptom2" placeholder="Symptom observed..." /></div>
+            <div class="symptom-row"><span class="bullet-dot"></span><input type="text" id="symptom3" placeholder="Symptom observed..." /></div>
+            <div class="symptom-row"><span class="bullet-dot"></span><input type="text" id="symptom4" placeholder="Symptom observed..." /></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="phase">
+        <header class="phase-header">
+          <div class="phase-number">02</div>
+          <div>
+            <h2 class="phase-title">Phase 2: Path Selection</h2>
+            <p class="phase-subtitle">Choose the best-fit route before jumping into analysis.</p>
+          </div>
+        </header>
+        <div class="phase-body">
+          <div class="coach-note">Review the 5 Problem-Solving Paths. Which approach (or hybrid of two) best fits this specific problem type? Explain why in one sentence.</div>
+
+          <div class="path-grid">
+            <label class="path-card"><input type="checkbox" name="path" value="Engineering" /><div class="path-name">Engineering</div><div class="path-desc">Best for systems, failures, reliability, constraints, or operational mechanics.</div></label>
+            <label class="path-card"><input type="checkbox" name="path" value="Advanced Analytics" /><div class="path-name">Advanced Analytics</div><div class="path-desc">Best for patterns, metrics, predictions, segmentation, or data-heavy decisions.</div></label>
+            <label class="path-card"><input type="checkbox" name="path" value="Design Thinking" /><div class="path-name">Design Thinking</div><div class="path-desc">Best for user needs, service gaps, customer friction, or experience design.</div></label>
+            <label class="path-card"><input type="checkbox" name="path" value="Open Innovation" /><div class="path-name">Open Innovation</div><div class="path-desc">Best when knowledge exists outside the immediate team or business unit.</div></label>
+            <label class="path-card"><input type="checkbox" name="path" value="Lean / Agile" /><div class="path-name">Lean / Agile</div><div class="path-desc">Best for fast iteration, waste reduction, pilots, and incremental delivery.</div></label>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <label class="field-label" for="selectedPath">Selected path or hybrid</label>
+              <input type="text" id="selectedPath" placeholder="Example: Design Thinking + Advanced Analytics" />
+            </div>
+            <div>
+              <label class="field-label" for="pathReason">Why this fits in one sentence</label>
+              <input type="text" id="pathReason" placeholder="Document your rationale here..." />
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="phase">
+        <header class="phase-header">
+          <div class="phase-number">03</div>
+          <div>
+            <h2 class="phase-title">Phase 3: The Hypothesis Draft</h2>
+            <p class="phase-subtitle">The Core Metric: turn ambiguity into a testable statement.</p>
+          </div>
+        </header>
+        <div class="phase-body">
+          <div class="hypothesis-box">
+            <div class="hypothesis-title">
+              <h3>Your Testable Hypothesis</h3>
+              <span class="core-metric">The Core Metric</span>
+            </div>
+
+            <div class="formula-workbench">
+              <div class="formula-row">
+                <div class="formula-label">IF we implement</div>
+                <input type="text" id="hypAction" placeholder="[Action/Solution]" oninput="updateHypothesisPreview()" />
+              </div>
+              <div class="formula-row">
+                <div class="formula-label">THEN</div>
+                <input type="text" id="hypOutcome" placeholder="[Measurable Business Outcome]" oninput="updateHypothesisPreview()" />
+              </div>
+              <div class="formula-row">
+                <div class="formula-label">BECAUSE</div>
+                <input type="text" id="hypLogic" placeholder="[Core Underlying Logic/Root Cause]" oninput="updateHypothesisPreview()" />
+              </div>
+            </div>
+
+            <div class="preview" id="hypothesisPreview"><strong>Preview:</strong> IF we implement [Action/Solution], THEN [Measurable Business Outcome] will occur, BECAUSE [Core Underlying Logic/Root Cause].</div>
+
+            <div class="quality-check">
+              <h4>Final Hypothesis Quality Check</h4>
+              <div class="checklist">
+                <label class="check-item"><input type="checkbox" id="checkMece" /> Is this statement MECE?</label>
+                <label class="check-item"><input type="checkbox" id="checkTestable" /> Is it objectively testable?</label>
+                <label class="check-item"><input type="checkbox" id="checkWrong" /> Can it be proven wrong?</label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <div class="footer-note">Catalyst Program — From Potential To Performance</div>
+  </main>
+
+  <script>
+    const ids = [
+      'problemStatement', 'symptom1', 'symptom2', 'symptom3', 'symptom4',
+      'selectedPath', 'pathReason', 'hypAction', 'hypOutcome', 'hypLogic',
+      'checkMece', 'checkTestable', 'checkWrong'
+    ];
+
+    // Core Lifecycle Initialization
+    document.addEventListener('DOMContentLoaded', () => {
+      loadWorkspaceProgress();
+      initBiDirectionalPathSync();
+      
+      // Map input modifications directly to persistent local caching
+      ids.forEach(id => {
+        const targetElement = document.getElementById(id);
+        if (!targetElement) return;
+        targetElement.addEventListener('input', saveWorkspaceProgress);
+        if (targetElement.type === 'checkbox') {
+          targetElement.addEventListener('change', saveWorkspaceProgress);
+        }
+      });
+    });
+
+    // Seamless selection sync mapping path cards to the manual input array 
+    function initBiDirectionalPathSync() {
+      const inputs = document.querySelectorAll('input[name="path"]');
+      inputs.forEach(inputItem => {
+        inputItem.addEventListener('change', () => {
+          const matchedSelections = Array.from(document.querySelectorAll('input[name="path"]:checked')).map(el => el.value);
+          document.getElementById('selectedPath').value = matchedSelections.join(' + ');
+          saveWorkspaceProgress();
+        });
+      });
+    }
+
+    function updateHypothesisPreview() {
+      const action = document.getElementById('hypAction').value.trim() || '[Action/Solution]';
+      const outcome = document.getElementById('hypOutcome').value.trim() || '[Measurable Business Outcome]';
+      const logic = document.getElementById('hypLogic').value.trim() || '[Core Underlying Logic/Root Cause]';
+      document.getElementById('hypothesisPreview').innerHTML = '<strong>Preview:</strong> IF we implement ' + escapeHtml(action) + ', THEN ' + escapeHtml(outcome) + ' will occur, BECAUSE ' + escapeHtml(logic) + '.';
+    }
+
+    function escapeHtml(text) {
+      return text.replace(/[&<>'"]/g, function (char) {
+        return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' })[char];
+      });
+    }
+
+    function getSelectedPaths() {
+      return Array.from(document.querySelectorAll('input[name="path"]:checked')).map(item => item.value);
+    }
+
+    // Persist input values securely to localized cache state
+    function saveWorkspaceProgress() {
+      const localStateObj = {};
+      ids.forEach(id => {
+        const itemElement = document.getElementById(id);
+        if (itemElement) {
+          localStateObj[id] = itemElement.type === 'checkbox' ? itemElement.checked : itemElement.value;
+        }
+      });
+      localStateObj['cachedPathSelections'] = getSelectedPaths();
+      localStorage.setItem('hypothesis_sandbox_cache_state', JSON.stringify(localStateObj));
+    }
+
+    // Rehydrate dashboard form layout on browser initialization instances
+    function loadWorkspaceProgress() {
+      const storedSnapshot = localStorage.getItem('hypothesis_sandbox_cache_state');
+      if (!storedSnapshot) return;
+      try {
+        const parsedState = JSON.parse(storedSnapshot);
+        ids.forEach(id => {
+          const formElement = document.getElementById(id);
+          if (!formElement || parsedState[id] == null) return;
+          if (formElement.type === 'checkbox') formElement.checked = parsedState[id];
+          else formElement.value = parsedState[id];
+        });
+        if (parsedState['cachedPathSelections']) {
+          parsedState['cachedPathSelections'].forEach(pathValue => {
+            const correspondingBox = document.querySelector('input[name="path"][value="' + pathValue + '"]');
+            if (correspondingBox) correspondingBox.checked = true;
+          });
+        }
+        updateHypothesisPreview();
+      } catch (cacheException) {
+        console.error("Local storage sync initialization exception:", cacheException);
+      }
+    }
+
+    function downloadResponses() {
+      const lines = [];
+      lines.push('Hypothesis Sandbox Workspace Template');
+      lines.push('Catalyst Program | From Potential To Performance');
+      lines.push('');
+      lines.push('PHASE 1: PROBLEM DEFINITION');
+      lines.push('Problem Statement:');
+      lines.push(document.getElementById('problemStatement').value || '[Not completed]');
+      lines.push('');
+      lines.push('Key Symptoms Observed:');
+      ['symptom1', 'symptom2', 'symptom3', 'symptom4'].forEach((id, index) => {
+        lines.push('- ' + (document.getElementById(id).value || '[Symptom ' + (index + 1) + ' not completed]'));
+      });
+      lines.push('');
+      lines.push('PHASE 2: PATH SELECTION');
+      lines.push('Selected checkbox paths: ' + (getSelectedPaths().join(', ') || '[None selected]'));
+      lines.push('Selected path or hybrid: ' + (document.getElementById('selectedPath').value || '[Not completed]'));
+      lines.push('Why this fits: ' + (document.getElementById('pathReason').value || '[Not completed]'));
+      lines.push('');
+      lines.push('PHASE 3: TESTABLE HYPOTHESIS');
+      const action = document.getElementById('hypAction').value || '[Action/Solution]';
+      const outcome = document.getElementById('hypOutcome').value || '[Measurable Business Outcome]';
+      const logic = document.getElementById('hypLogic').value || '[Core Underlying Logic/Root Cause]';
+      lines.push('IF we implement ' + action + ', THEN ' + outcome + ' will occur, BECAUSE ' + logic + '.');
+      lines.push('');
+      lines.push('Checklist:');
+      lines.push('[ ' + (document.getElementById('checkMece').checked ? 'x' : ' ') + ' ] Is this statement MECE?');
+      lines.push('[ ' + (document.getElementById('checkTestable').checked ? 'x' : ' ') + ' ] Is it objectively testable?');
+      lines.push('[ ' + (document.getElementById('checkWrong').checked ? 'x' : ' ') + ' ] Can it be proven wrong?');
+
+      const blob = new Blob([lines.join('\n')], { type: 'text/plain' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = 'Hypothesis_Sandbox_Workspace_Responses.txt';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    function resetWorkspace() {
+      if (!confirm('Clear all workspace responses?')) return;
+      ids.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (el.type === 'checkbox') el.checked = false;
+        else el.value = '';
+      });
+      document.querySelectorAll('input[name="path"]').forEach(item => item.checked = false);
+      localStorage.removeItem('hypothesis_sandbox_cache_state');
+      updateHypothesisPreview();
+    }
+  </script>
+</body>
+</html>
